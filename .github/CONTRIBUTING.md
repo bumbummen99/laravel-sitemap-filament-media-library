@@ -20,9 +20,9 @@ For significant changes, please open an issue first so we can discuss the approa
 
 ## Setup
 
-Clone your fork, then install the dev dependencies. The tests need the commercial
-`ralphjsmit/laravel-filament-media-library` package, so add your credentials for
-`satis.ralphjsmit.com` to a git-ignored `auth.json` first:
+Clone your fork, then install the dev dependencies. The tests require the PHP GD
+extension and the commercial `ralphjsmit/laravel-filament-media-library` package.
+Add your credentials for `satis.ralphjsmit.com` to a git-ignored `auth.json` first:
 
 ```json
 {
