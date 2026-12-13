@@ -16,8 +16,9 @@ return new class extends Migration
             $table->string('model', 191);
             $table->string('model_key', 191);
             $table->string('item_key', 191);
-            $table->unique(['model', 'model_key', 'item_key']);
-            $table->index('item_key');
+            // Named explicitly because the generated names exceed MySQL's 64-character identifier limit.
+            $table->unique(['model', 'model_key', 'item_key'], 'sitemap_mli_usages_record_item_unique');
+            $table->index('item_key', 'sitemap_mli_usages_item_key_index');
         });
     }
 

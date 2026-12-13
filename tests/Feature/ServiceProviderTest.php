@@ -7,6 +7,7 @@ namespace SkyRaptor\LaravelSitemapFilamentMediaLibrary\Tests\Feature;
 use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
 use Orchestra\Testbench\Attributes\DefineEnvironment;
 use SkyRaptor\LaravelSitemapFilamentMediaLibrary\Providers\LaravelSitemapFilamentMediaLibraryServiceProvider;
@@ -33,6 +34,16 @@ class ServiceProviderTest extends TestCase
         Article::query()->create(['thumbnail_id' => 1])->update(['thumbnail_id' => 2]);
 
         $this->assertSame([], array_filter($queries, static fn (string $sql): bool => str_contains($sql, 'sitemap_media_library_item_usages')));
+    }
+
+    public function test_the_usage_index_names_fit_mysql_identifier_limits(): void
+    {
+        $names = array_column(Schema::getIndexes('sitemap_media_library_item_usages'), 'name');
+
+        $this->assertNotSame([], $names);
+        foreach ($names as $name) {
+            $this->assertLessThanOrEqual(64, strlen($name), $name);
+        }
     }
 
     #[DefineEnvironment('withPublishedMigrations')]
