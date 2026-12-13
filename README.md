@@ -14,11 +14,11 @@
 
 ## Installation
 
-Filament Media Library Pro is a commercial package. With a license, configure your credentials for `satis.ralphjsmit.com` as described in the plugin's installation guide. Install the companion beta alongside the Laravel Sitemap development branch:
+Filament Media Library Pro is a commercial package. With a license, configure your credentials for `satis.ralphjsmit.com` as described in the plugin's installation guide. Once a compatible companion beta is published, install it alongside Laravel Sitemap `0.1.0-beta.1`:
 
 ```bash
 composer config repositories.ralphjsmit composer https://satis.ralphjsmit.com
-composer require "skyraptor/laravel-sitemap:dev-feat/sitemap-change-strategies" "skyraptor/laravel-sitemap-filament-media-library:0.1.0-beta.1"
+composer require "skyraptor/laravel-sitemap:0.1.0-beta.1" "skyraptor/laravel-sitemap-filament-media-library:0.1.0-beta.1"
 ```
 
 Set up [Laravel Sitemap](https://github.com/bumbummen99/laravel-sitemap#installation) as described in its documentation. The package adds one table, `sitemap_media_library_item_usages`, and follows Laravel Sitemap's `load_migrations` option: its migration runs with `php artisan migrate`, or is published with the `laravel-sitemap-filament-media-library-migrations` tag when `load_migrations` is `false`.
