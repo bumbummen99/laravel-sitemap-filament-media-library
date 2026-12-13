@@ -33,18 +33,7 @@ jobs:
 
     name: P${{ matrix.php }} - L${{ matrix.laravel }} - ${{ matrix.stability }} - ${{ matrix.os }}
 
-    # Credentials for the Filament Media Library Pro repository (satis.ralphjsmit.com).
-    env:
-      COMPOSER_AUTH: ${{ secrets.COMPOSER_AUTH }}
-
     steps:
-      - name: Require Filament Media Library Pro credentials
-        if: env.COMPOSER_AUTH == ''
-        shell: bash
-        run: |
-          echo "::error::Set the COMPOSER_AUTH secret to install ralphjsmit/laravel-filament-media-library."
-          exit 1
-
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -52,13 +41,14 @@ jobs:
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
         with:
           php-version: ${{ matrix.php }}
-          extensions: dom, curl, libxml, mbstring, zip, exif, fileinfo, sqlite, pdo_sqlite, bcmath, intl
+          extensions: dom, curl, libxml, mbstring, zip, exif, fileinfo, gd, sqlite, pdo_sqlite, bcmath, intl
           ini-values: error_reporting=E_ALL
           tools: composer:v2
           coverage: none
 
       - name: Install dependencies
         run: |
+          composer config http-basic.satis.ralphjsmit.com ${{ secrets.FILAMENT_MEDIA_LIBRARY_USERNAME }} ${{ secrets.FILAMENT_MEDIA_LIBRARY_PASSWORD }}
           composer require "laravel/framework:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" --no-interaction --no-update
           composer update --${{ matrix.stability }} --prefer-dist --no-interaction --no-progress --no-scripts
           composer run prepare
@@ -80,3 +70,15 @@ jobs:
       - name: Test Suite (Windows)
         if: runner.os == 'Windows'
         run: vendor/bin/pest
+
+  tests-passed:
+    name: Tests Passed
+    if: always()
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify matrix
+        env:
+          RESULT: ${{ needs.tests.result }}
+        run: |
+          test "$RESULT" = "success"

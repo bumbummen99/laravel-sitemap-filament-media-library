@@ -7,6 +7,7 @@ namespace SkyRaptor\LaravelSitemapFilamentMediaLibrary\Console\Commands;
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use LogicException;
 use SkyRaptor\LaravelSitemap\Facades\LaravelSitemap;
 use SkyRaptor\LaravelSitemapFilamentMediaLibrary\Contracts\ShowsMediaLibraryItems;
 use SkyRaptor\LaravelSitemapFilamentMediaLibrary\MediaLibraryItemUsages;
@@ -22,7 +23,7 @@ final class IndexMediaLibraryItemsCommand extends Command
 
     public function handle(MediaLibraryItemUsages $usages): int
     {
-        $models = $this->argument('model');
+        $models = $this->input->getArgument('model');
         $models = is_array($models) && $models !== []
             ? $models
             : array_values(array_filter(LaravelSitemap::trackedModels(), static fn (string $model): bool => is_subclass_of($model, ShowsMediaLibraryItems::class)));
@@ -37,7 +38,7 @@ final class IndexMediaLibraryItemsCommand extends Command
             $count = 0;
 
             $model::query()->chunkById(self::CHUNK_SIZE, function (Collection $records) use ($usages, &$count): void {
-                $usages->sync($records);
+                $this->syncRecords($records, $usages);
                 $count += $records->count();
             });
 
@@ -45,5 +46,21 @@ final class IndexMediaLibraryItemsCommand extends Command
         }
 
         return self::SUCCESS;
+    }
+
+    /** @param iterable<Model> $records */
+    private function syncRecords(iterable $records, MediaLibraryItemUsages $usages): void
+    {
+        $recordsToIndex = [];
+
+        foreach ($records as $record) {
+            if (! $record instanceof ShowsMediaLibraryItems) {
+                throw new LogicException('An indexed record must implement '.ShowsMediaLibraryItems::class.'.');
+            }
+
+            $recordsToIndex[] = $record;
+        }
+
+        $usages->sync($recordsToIndex);
     }
 }

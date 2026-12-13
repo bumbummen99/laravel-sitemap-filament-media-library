@@ -20,7 +20,7 @@ final class MediaLibraryItemUsages implements MediaUsageIndex
 {
     private const int BATCH_SIZE = 1000;
 
-    /** @var WeakMap<Model, array{items: list<string>, model_key: ?string}> */
+    /** @var WeakMap<Model, MediaLibraryItemSnapshot> */
     private WeakMap $beforeUpdate;
 
     public function __construct()
@@ -70,10 +70,10 @@ final class MediaLibraryItemUsages implements MediaUsageIndex
         $before->setRawAttributes($record->getRawOriginal(), true);
         $before->unsetRelations();
 
-        $this->beforeUpdate[$record] = [
-            'items' => $this->itemKeys($before),
-            'model_key' => $this->storableKey($before->getKey()),
-        ];
+        $this->beforeUpdate[$record] = new MediaLibraryItemSnapshot(
+            $this->itemKeys($before),
+            $this->storableKey($before->getKey()),
+        );
     }
 
     /** @internal */
@@ -88,8 +88,8 @@ final class MediaLibraryItemUsages implements MediaUsageIndex
             return;
         }
 
-        if ($before['items'] !== $this->itemKeys($record) || $before['model_key'] !== $this->storableKey($record->getKey())) {
-            $this->sync([$record], $before['model_key'] === null ? [] : [$before['model_key']]);
+        if ($before->items !== $this->itemKeys($record) || $before->modelKey !== $this->storableKey($record->getKey())) {
+            $this->sync([$record], $before->modelKey === null ? [] : [$before->modelKey]);
         }
     }
 

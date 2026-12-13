@@ -15,6 +15,7 @@
         {
             "name": "Patrick Henninger",
             "email": "privat@skyraptor.eu",
+            "homepage": "https://github.com/bumbummen99",
             "role": "Developer"
         }
     ],
@@ -22,12 +23,12 @@
         "php": "^8.3",
         "laravel/framework": "^12.0||^13.0",
         "ralphjsmit/laravel-filament-media-library": "^4.1",
-        "skyraptor/laravel-sitemap": "^0.2"
+        "skyraptor/laravel-sitemap": "v0.1.0-beta.1"
     },
     "require-dev": {
         "larastan/larastan": "^3.9",
         "laravel/pao": "^1.0",
-        "laravel/pint": "^1.29",
+        "laravel/pint": "^1.32.3",
         "orchestra/testbench": "^10.0||^11.0",
         "pestphp/pest": "^4.6||^5.0",
         "pestphp/pest-plugin-laravel": "^4.1||^5.0",
@@ -94,6 +95,11 @@
             "name": "ralphjsmit",
             "type": "composer",
             "url": "https://satis.ralphjsmit.com"
+        },
+        {
+            "name": "laravel-sitemap",
+            "type": "vcs",
+            "url": "https://github.com/bumbummen99/laravel-sitemap.git"
         }
     ],
     "config": {

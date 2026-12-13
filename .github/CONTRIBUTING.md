@@ -20,9 +20,9 @@ For significant changes, please open an issue first so we can discuss the approa
 
 ## Setup
 
-Clone your fork, then install the dev dependencies. The tests need the commercial
-`ralphjsmit/laravel-filament-media-library` package, so add your credentials for
-`satis.ralphjsmit.com` to a git-ignored `auth.json` first:
+Clone your fork, then install the dev dependencies. The tests require the PHP GD
+extension and the commercial `ralphjsmit/laravel-filament-media-library` package.
+Add your credentials for `satis.ralphjsmit.com` to a git-ignored `auth.json` first:
 
 ```json
 {
@@ -39,8 +39,11 @@ Clone your fork, then install the dev dependencies. The tests need the commercia
 composer install
 ```
 
-CI reads the same credentials from the `COMPOSER_AUTH` repository secret and fails
-without it, so pull requests from forks cannot run the test suite.
+CI reads the credentials from the `FILAMENT_MEDIA_LIBRARY_USERNAME` and
+`FILAMENT_MEDIA_LIBRARY_PASSWORD` repository secrets using the plugin's documented
+`composer config http-basic.satis.ralphjsmit.com` command before installing
+dependencies. The generated `auth.json` is git-ignored. Pull requests from forks
+cannot run the test suite because they do not have access to these secrets.
 
 ## Lint
 
