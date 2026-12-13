@@ -70,3 +70,15 @@ jobs:
       - name: Test Suite (Windows)
         if: runner.os == 'Windows'
         run: vendor/bin/pest
+
+  tests-passed:
+    name: Tests Passed
+    if: always()
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify matrix
+        env:
+          RESULT: ${{ needs.tests.result }}
+        run: |
+          test "$RESULT" = "success"
