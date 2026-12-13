@@ -33,18 +33,7 @@ jobs:
 
     name: P${{ matrix.php }} - L${{ matrix.laravel }} - ${{ matrix.stability }} - ${{ matrix.os }}
 
-    # Credentials for the Filament Media Library Pro repository (satis.ralphjsmit.com).
-    env:
-      COMPOSER_AUTH: ${{ secrets.COMPOSER_AUTH }}
-
     steps:
-      - name: Require Filament Media Library Pro credentials
-        if: env.COMPOSER_AUTH == ''
-        shell: bash
-        run: |
-          echo "::error::Set the COMPOSER_AUTH secret to install ralphjsmit/laravel-filament-media-library."
-          exit 1
-
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -58,7 +47,24 @@ jobs:
           coverage: none
 
       - name: Install dependencies
+        shell: bash
+        env:
+          FILAMENT_MEDIA_LIBRARY_USERNAME: ${{ secrets.FILAMENT_MEDIA_LIBRARY_USERNAME }}
+          FILAMENT_MEDIA_LIBRARY_PASSWORD: ${{ secrets.FILAMENT_MEDIA_LIBRARY_PASSWORD }}
         run: |
+          if [[ -z "$FILAMENT_MEDIA_LIBRARY_USERNAME" || -z "$FILAMENT_MEDIA_LIBRARY_PASSWORD" ]]; then
+            echo "::error::Set the FILAMENT_MEDIA_LIBRARY_USERNAME and FILAMENT_MEDIA_LIBRARY_PASSWORD repository secrets."
+            exit 1
+          fi
+
+          COMPOSER_AUTH="$(php -r '
+              echo json_encode(["http-basic" => ["satis.ralphjsmit.com" => [
+                  "username" => getenv("FILAMENT_MEDIA_LIBRARY_USERNAME"),
+                  "password" => getenv("FILAMENT_MEDIA_LIBRARY_PASSWORD"),
+              ]]], JSON_THROW_ON_ERROR);
+          ')"
+          export COMPOSER_AUTH
+
           composer require "laravel/framework:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" --no-interaction --no-update
           composer update --${{ matrix.stability }} --prefer-dist --no-interaction --no-progress --no-scripts
           composer run prepare

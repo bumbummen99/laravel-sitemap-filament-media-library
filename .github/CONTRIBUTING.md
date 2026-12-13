@@ -39,8 +39,10 @@ Clone your fork, then install the dev dependencies. The tests need the commercia
 composer install
 ```
 
-CI reads the same credentials from the `COMPOSER_AUTH` repository secret and fails
-without it, so pull requests from forks cannot run the test suite.
+CI reads the credentials from the `FILAMENT_MEDIA_LIBRARY_USERNAME` and
+`FILAMENT_MEDIA_LIBRARY_PASSWORD` repository secrets. It uses them only during
+dependency installation and does not write an `auth.json` file. The test job fails
+if either secret is missing, so pull requests from forks cannot run the test suite.
 
 ## Lint
 
