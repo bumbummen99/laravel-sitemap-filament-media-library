@@ -1,0 +1,116 @@
+{
+    "$schema": "https://getcomposer.org/schema.json",
+    "name": "skyraptor/laravel-sitemap-filament-media-library",
+    "description": "Filament Media Library Pro integration for skyraptor/laravel-sitemap.",
+    "keywords": [
+        "laravel",
+        "skyraptor",
+        "sitemap",
+        "filament",
+        "filament-media-library"
+    ],
+    "homepage": "https://github.com/bumbummen99/laravel-sitemap-filament-media-library",
+    "license": "AGPL-3.0-only",
+    "authors": [
+        {
+            "name": "Patrick Henninger",
+            "email": "privat@skyraptor.eu",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "laravel/framework": "^12.0||^13.0",
+        "ralphjsmit/laravel-filament-media-library": "^4.1",
+        "skyraptor/laravel-sitemap": "^0.2"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.9",
+        "laravel/pao": "^1.0",
+        "laravel/pint": "^1.29",
+        "orchestra/testbench": "^10.0||^11.0",
+        "pestphp/pest": "^4.6||^5.0",
+        "pestphp/pest-plugin-laravel": "^4.1||^5.0",
+        "pestphp/pest-plugin-type-coverage": "^4.0||^5.0",
+        "phpstan/extension-installer": "^1.4",
+        "spatie/laravel-medialibrary": "^11.21"
+    },
+    "autoload": {
+        "psr-4": {
+            "SkyRaptor\\LaravelSitemapFilamentMediaLibrary\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "SkyRaptor\\LaravelSitemapFilamentMediaLibrary\\Tests\\": "tests/",
+            "Workbench\\App\\": "workbench/app/",
+            "Workbench\\Database\\Factories\\": "workbench/database/factories/",
+            "Workbench\\Database\\Seeders\\": "workbench/database/seeders/"
+        }
+    },
+    "scripts": {
+        "post-autoload-dump": [
+            "@clear",
+            "@prepare"
+        ],
+        "prepare": [
+            "@php vendor/bin/testbench package:discover --ansi"
+        ],
+        "build": [
+            "@php vendor/bin/testbench workbench:build --ansi"
+        ],
+        "serve": [
+            "Composer\\Config::disableProcessTimeout",
+            "@build",
+            "@php vendor/bin/testbench serve --ansi"
+        ],
+        "lint": [
+            "vendor/bin/pint --parallel"
+        ],
+        "lint:check": [
+            "vendor/bin/pint --parallel --test"
+        ],
+        "analyse": [
+            "vendor/bin/phpstan analyse"
+        ],
+        "test:types": [
+            "vendor/bin/pest --type-coverage --min=100"
+        ],
+        "test:unit": [
+            "vendor/bin/pest --parallel"
+        ],
+        "test": [
+            "@analyse",
+            "@lint:check",
+            "@test:types",
+            "@test:unit"
+        ],
+        "clear": [
+            "@php vendor/bin/testbench package:purge-skeleton --ansi"
+        ]
+    },
+    "repositories": [
+        {
+            "name": "ralphjsmit",
+            "type": "composer",
+            "url": "https://satis.ralphjsmit.com"
+        }
+    ],
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "phpstan/extension-installer": true,
+            "ralphjsmit/packages": false
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "extra": {
+        "laravel": {
+            "providers": [
+                "SkyRaptor\\LaravelSitemapFilamentMediaLibrary\\Providers\\LaravelSitemapFilamentMediaLibraryServiceProvider"
+            ]
+        }
+    }
+}

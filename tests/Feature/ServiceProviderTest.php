@@ -1,0 +1,52 @@
+<?php
+
+declare(strict_types=1);
+
+namespace SkyRaptor\LaravelSitemapFilamentMediaLibrary\Tests\Feature;
+
+use Illuminate\Database\Events\QueryExecuted;
+use Illuminate\Foundation\Application;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\ServiceProvider;
+use Orchestra\Testbench\Attributes\DefineEnvironment;
+use SkyRaptor\LaravelSitemapFilamentMediaLibrary\Providers\LaravelSitemapFilamentMediaLibraryServiceProvider;
+use SkyRaptor\LaravelSitemapFilamentMediaLibrary\Tests\Fixtures\Article;
+use SkyRaptor\LaravelSitemapFilamentMediaLibrary\Tests\TestCase;
+
+/** Media library items are not media owners here, e.g. while the app configures another owner. */
+class ServiceProviderTest extends TestCase
+{
+    protected function defineEnvironment($app): void
+    {
+        parent::defineEnvironment($app);
+
+        $app['config']->set('laravel-sitemap.media_owner', null);
+    }
+
+    public function test_records_are_not_indexed_while_media_library_items_are_not_media_owners(): void
+    {
+        $queries = [];
+        DB::listen(static function (QueryExecuted $query) use (&$queries): void {
+            $queries[] = $query->sql;
+        });
+
+        Article::query()->create(['thumbnail_id' => 1])->update(['thumbnail_id' => 2]);
+
+        $this->assertSame([], array_filter($queries, static fn (string $sql): bool => str_contains($sql, 'sitemap_media_library_item_usages')));
+    }
+
+    #[DefineEnvironment('withPublishedMigrations')]
+    public function test_the_migration_is_published_when_migrations_are_not_loaded(): void
+    {
+        $published = ServiceProvider::pathsToPublish(LaravelSitemapFilamentMediaLibraryServiceProvider::class, 'laravel-sitemap-filament-media-library-migrations');
+
+        $this->assertCount(1, $published);
+        $this->assertSame(database_path('migrations'), array_values($published)[0]);
+    }
+
+    /** @param  Application  $app */
+    protected function withPublishedMigrations($app): void
+    {
+        $app['config']->set('laravel-sitemap.load_migrations', false);
+    }
+}
