@@ -57,13 +57,8 @@ jobs:
             exit 1
           fi
 
-          COMPOSER_AUTH="$(php -r '
-              echo json_encode(["http-basic" => ["satis.ralphjsmit.com" => [
-                  "username" => getenv("FILAMENT_MEDIA_LIBRARY_USERNAME"),
-                  "password" => getenv("FILAMENT_MEDIA_LIBRARY_PASSWORD"),
-              ]]], JSON_THROW_ON_ERROR);
-          ')"
-          export COMPOSER_AUTH
+          trap 'rm -f -- auth.json' EXIT
+          composer config http-basic.satis.ralphjsmit.com -- "$FILAMENT_MEDIA_LIBRARY_USERNAME" "$FILAMENT_MEDIA_LIBRARY_PASSWORD"
 
           composer require "laravel/framework:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" --no-interaction --no-update
           composer update --${{ matrix.stability }} --prefer-dist --no-interaction --no-progress --no-scripts

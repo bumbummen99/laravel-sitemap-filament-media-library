@@ -40,9 +40,10 @@ composer install
 ```
 
 CI reads the credentials from the `FILAMENT_MEDIA_LIBRARY_USERNAME` and
-`FILAMENT_MEDIA_LIBRARY_PASSWORD` repository secrets. It uses them only during
-dependency installation and does not write an `auth.json` file. The test job fails
-if either secret is missing, so pull requests from forks cannot run the test suite.
+`FILAMENT_MEDIA_LIBRARY_PASSWORD` repository secrets. Composer writes a temporary
+`auth.json` on the runner before installing dependencies, and the step removes it
+when it exits. The test job fails if either secret is missing, so pull requests
+from forks cannot run the test suite.
 
 ## Lint
 
