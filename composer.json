@@ -22,7 +22,7 @@
         "php": "^8.3",
         "laravel/framework": "^12.0||^13.0",
         "ralphjsmit/laravel-filament-media-library": "^4.1",
-        "skyraptor/laravel-sitemap": "^0.2"
+        "skyraptor/laravel-sitemap": "dev-feat/sitemap-change-strategies"
     },
     "require-dev": {
         "larastan/larastan": "^3.9",
@@ -94,6 +94,11 @@
             "name": "ralphjsmit",
             "type": "composer",
             "url": "https://satis.ralphjsmit.com"
+        },
+        {
+            "name": "laravel-sitemap",
+            "type": "vcs",
+            "url": "https://github.com/bumbummen99/laravel-sitemap.git"
         }
     ],
     "config": {
