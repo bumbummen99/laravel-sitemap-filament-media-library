@@ -23,7 +23,7 @@ final class IndexMediaLibraryItemsCommand extends Command
 
     public function handle(MediaLibraryItemUsages $usages): int
     {
-        $models = $this->argument('model');
+        $models = $this->input->getArgument('model');
         $models = is_array($models) && $models !== []
             ? $models
             : array_values(array_filter(LaravelSitemap::trackedModels(), static fn (string $model): bool => is_subclass_of($model, ShowsMediaLibraryItems::class)));
