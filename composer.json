@@ -24,7 +24,7 @@
         "laravel/framework": "^12.0||^13.0",
         "ralphjsmit/laravel-filament-media-library": "^4.1",
         "skyraptor/laravel-sitemap": "^0.2.0",
-        "skyraptor/laravel-sitemap-spatie-medialibrary": "dev-master"
+        "skyraptor/laravel-sitemap-spatie-medialibrary": "^0.1.0"
     },
     "require-dev": {
         "larastan/larastan": "^3.9",
