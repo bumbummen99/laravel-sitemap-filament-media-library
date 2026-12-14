@@ -18,7 +18,7 @@ Filament Media Library Pro is a commercial package. With a license, configure yo
 
 ```bash
 composer config repositories.ralphjsmit composer https://satis.ralphjsmit.com
-composer require "skyraptor/laravel-sitemap:v0.1.0-beta.2" "skyraptor/laravel-sitemap-filament-media-library:v0.1.0-beta.3"
+composer require skyraptor/laravel-sitemap skyraptor/laravel-sitemap-filament-media-library
 ```
 
 Set up [Laravel Sitemap](https://github.com/bumbummen99/laravel-sitemap#installation) as described in its documentation. This package adds one table, `sitemap_media_library_item_usages`, and always loads its migration from `vendor/` when you run `php artisan migrate`; the migration cannot be published.
