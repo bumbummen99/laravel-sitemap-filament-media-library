@@ -4,7 +4,7 @@ This repository is a Laravel package. Keep the package focused, idiomatic, and e
 
 ## Package Conventions
 
-- The package owns only the Filament Media Library item usage index (service provider, migration, `sitemap:index-media-library`) and plugs into Laravel Sitemap (`skyraptor/laravel-sitemap`) through its `MediaUsageIndex` contract. Laravel Sitemap owns all other sitemap behavior and config; the package has no config of its own.
+- The package owns only the Filament Media Library item usage index (service provider, migration, `sitemap:index-media-library`) and plugs into Laravel Sitemap (`skyraptor/laravel-sitemap`) through its `RelatedModelUsageIndex` contract. Media item changes arrive through the Spatie Media Library companion (`skyraptor/laravel-sitemap-spatie-medialibrary`), which owns the `media_owner` config. Use only public core and companion APIs; the package has no config of its own.
 - Use Laravel-native package APIs before adding abstractions.
 - Keep package names, namespaces, Composer metadata, publish tags, documentation, and examples aligned with `skyraptor/laravel-sitemap-filament-media-library`.
 - Add only the files and dependencies needed for the package behavior being implemented.

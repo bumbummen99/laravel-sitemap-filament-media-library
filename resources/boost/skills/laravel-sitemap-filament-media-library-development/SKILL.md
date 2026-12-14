@@ -20,14 +20,13 @@ Use this skill when a Laravel application uses `skyraptor/laravel-sitemap` with 
 ### 1. Inspect the Laravel app context
 
 - confirm `skyraptor/laravel-sitemap` is installed and its entries track the affected models
-- install `skyraptor/laravel-sitemap-filament-media-library:v0.1.0-beta.3` alongside `skyraptor/laravel-sitemap:v0.1.0-beta.2` following the README
+- install `skyraptor/laravel-sitemap-filament-media-library` following the README; it requires `skyraptor/laravel-sitemap-spatie-medialibrary`
 - confirm Filament Media Library uses its default `MediaLibraryItemDriver`
 - find models showing media library items through `MediaPicker` columns or `RichEditor` content
 
 ### 2. Track media library items
 
-- requires `spatie/laravel-medialibrary`
-- set `'media_owner' => RalphJSmit\Filament\MediaLibrary\Models\MediaLibraryItem::class` in `config/laravel-sitemap.php`, or your subclass of it
+- set `'media_owner' => RalphJSmit\Filament\MediaLibrary\Models\MediaLibraryItem::class` in `config/laravel-sitemap-spatie-medialibrary.php` (publish it with `--tag=laravel-sitemap-spatie-medialibrary-config`), or your subclass of it
 - run `php artisan migrate`; this package always loads its migration from `vendor/` and does not publish it
 - implement `SkyRaptor\LaravelSitemapFilamentMediaLibrary\Contracts\ShowsMediaLibraryItems` on the record model and return `[$this->thumbnail_id, ...SkyRaptor\LaravelSitemapFilamentMediaLibrary\RichContentMedia::itemKeys($this->content)]` from `sitemapMediaLibraryItems()`
 - run `php artisan sitemap:index-media-library` once after adopting the contract on existing data

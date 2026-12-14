@@ -8,17 +8,19 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use LogicException;
 use RalphJSmit\Filament\MediaLibrary\Models\MediaLibraryItem;
-use SkyRaptor\LaravelSitemap\Contracts\MediaUsageIndex;
+use SkyRaptor\LaravelSitemap\Contracts\RelatedModelUsageIndex;
 use SkyRaptor\LaravelSitemap\Facades\LaravelSitemap;
-use SkyRaptor\LaravelSitemap\Services\SitemapChanges;
 use SkyRaptor\LaravelSitemapFilamentMediaLibrary\Contracts\ShowsMediaLibraryItems;
 use SkyRaptor\LaravelSitemapFilamentMediaLibrary\Models\MediaLibraryItemUsage;
 use WeakMap;
 
 /** Index of the media library items each ShowsMediaLibraryItems record shows. */
-final class MediaLibraryItemUsages implements MediaUsageIndex
+final class MediaLibraryItemUsages implements RelatedModelUsageIndex
 {
     private const int BATCH_SIZE = 1000;
+
+    /** Length of the index's key columns. */
+    private const int MAX_KEY_LENGTH = 191;
 
     /** @var WeakMap<Model, MediaLibraryItemSnapshot> */
     private WeakMap $beforeUpdate;
@@ -190,7 +192,7 @@ final class MediaLibraryItemUsages implements MediaUsageIndex
 
     private function storableKey(mixed $key): ?string
     {
-        if (is_int($key) || (is_string($key) && $key !== '' && strlen($key) <= SitemapChanges::MAX_KEY_LENGTH)) {
+        if (is_int($key) || (is_string($key) && $key !== '' && strlen($key) <= self::MAX_KEY_LENGTH)) {
             return (string) $key;
         }
 
