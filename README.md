@@ -14,7 +14,7 @@
 
 ## Installation
 
-Filament Media Library Pro is a commercial package. With a license, configure your credentials for `satis.ralphjsmit.com` as described in the plugin's installation guide. Install the companion; it requires Laravel Sitemap and its [Spatie Media Library companion](https://github.com/bumbummen99/laravel-sitemap-spatie-medialibrary):
+Filament Media Library Pro is a commercial package. With a license, configure your credentials for `satis.ralphjsmit.com` as described in the plugin's installation guide. The current development version requires Laravel Sitemap `^0.2.0` and its [Spatie Media Library companion](https://github.com/bumbummen99/laravel-sitemap-spatie-medialibrary). To install the latest compatible stable release:
 
 ```bash
 composer config repositories.ralphjsmit composer https://satis.ralphjsmit.com
@@ -28,9 +28,8 @@ composer require skyraptor/laravel-sitemap-filament-media-library
 composer config repositories.ralphjsmit composer https://satis.ralphjsmit.com
 composer config repositories.laravel-sitemap-spatie-medialibrary vcs https://github.com/bumbummen99/laravel-sitemap-spatie-medialibrary
 composer config repositories.laravel-sitemap-filament-media-library vcs https://github.com/bumbummen99/laravel-sitemap-filament-media-library
-composer require skyraptor/laravel-sitemap-filament-media-library:dev-feat/related-data-apis \
-    skyraptor/laravel-sitemap-spatie-medialibrary:dev-master \
-    skyraptor/laravel-sitemap:dev-feat/spatie-settings-companion
+composer require skyraptor/laravel-sitemap-filament-media-library:dev-master \
+    skyraptor/laravel-sitemap-spatie-medialibrary:dev-master
 ```
 
 </details>
