@@ -28,7 +28,7 @@ Use this skill when a Laravel application uses `skyraptor/laravel-sitemap` with 
 
 - requires `spatie/laravel-medialibrary`
 - set `'media_owner' => RalphJSmit\Filament\MediaLibrary\Models\MediaLibraryItem::class` in `config/laravel-sitemap.php`, or your subclass of it
-- run `php artisan migrate` (or publish the `laravel-sitemap-filament-media-library-migrations` tag when `laravel-sitemap.load_migrations` is `false`)
+- run `php artisan migrate`; this package always loads its migration from `vendor/` and does not publish it
 - implement `SkyRaptor\LaravelSitemapFilamentMediaLibrary\Contracts\ShowsMediaLibraryItems` on the record model and return `[$this->thumbnail_id, ...SkyRaptor\LaravelSitemapFilamentMediaLibrary\RichContentMedia::itemKeys($this->content)]` from `sitemapMediaLibraryItems()`
 - run `php artisan sitemap:index-media-library` once after adopting the contract on existing data
 - wrap writes in `DB::transaction()` when the record and the index must be atomic
