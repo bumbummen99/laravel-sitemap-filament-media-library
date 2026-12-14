@@ -32,15 +32,7 @@ class LaravelSitemapFilamentMediaLibraryServiceProvider extends ServiceProvider
             return;
         }
 
-        $migrations = __DIR__.'/../../database/migrations';
-
-        if (config('laravel-sitemap.load_migrations')) {
-            $this->loadMigrationsFrom($migrations);
-        } else {
-            $this->publishesMigrations([
-                $migrations => database_path('migrations'),
-            ], ['laravel-sitemap-filament-media-library', 'laravel-sitemap-filament-media-library-migrations']);
-        }
+        $this->loadMigrationsFrom(__DIR__.'/../../database/migrations');
 
         $this->commands([IndexMediaLibraryItemsCommand::class]);
     }

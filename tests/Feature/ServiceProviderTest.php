@@ -46,17 +46,18 @@ class ServiceProviderTest extends TestCase
         }
     }
 
-    #[DefineEnvironment('withPublishedMigrations')]
-    public function test_the_migration_is_published_when_migrations_are_not_loaded(): void
+    #[DefineEnvironment('withLegacyMigrationsDisabled')]
+    public function test_the_migration_is_loaded_and_not_published_when_the_legacy_setting_is_disabled(): void
     {
+        $this->assertTrue(Schema::hasTable('sitemap_media_library_item_usages'));
+
         $published = ServiceProvider::pathsToPublish(LaravelSitemapFilamentMediaLibraryServiceProvider::class, 'laravel-sitemap-filament-media-library-migrations');
 
-        $this->assertCount(1, $published);
-        $this->assertSame(database_path('migrations'), array_values($published)[0]);
+        $this->assertSame([], $published);
     }
 
     /** @param  Application  $app */
-    protected function withPublishedMigrations($app): void
+    protected function withLegacyMigrationsDisabled($app): void
     {
         $app['config']->set('laravel-sitemap.load_migrations', false);
     }
