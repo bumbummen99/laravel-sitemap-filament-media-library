@@ -1,6 +1,31 @@
 # Release Notes
 
-## [Unreleased](https://github.com/bumbummen99/laravel-sitemap-filament-media-library/compare/v0.1.0...HEAD) - 202x-xx-xx
+## [Unreleased](https://github.com/bumbummen99/laravel-sitemap-filament-media-library/compare/v0.2.0...HEAD) - 202x-xx-xx
+
+## [v0.2.0](https://github.com/bumbummen99/laravel-sitemap-filament-media-library/compare/v0.1.0...v0.2.0) - 2026-12-14
+
+<!-- Release notes generated using configuration in .github/release.yml at master -->
+### What's Changed
+
+#### Breaking Changes
+
+* Build on the Spatie Media Library companion and core related-data APIs by @bumbummen99 in https://github.com/bumbummen99/laravel-sitemap-filament-media-library/pull/9
+
+#### Documentation
+
+* docs(changelog): add v0.1.0 release notes by @bumbummen99 in https://github.com/bumbummen99/laravel-sitemap-filament-media-library/pull/7
+* Require the tagged Spatie Media Library companion by @bumbummen99 in https://github.com/bumbummen99/laravel-sitemap-filament-media-library/pull/12
+
+#### Dependencies
+
+* Require Laravel Sitemap 0.2 by @bumbummen99 in https://github.com/bumbummen99/laravel-sitemap-filament-media-library/pull/10
+* Update required skyraptor/laravel-sitemap-spatie-medialibrary version by @bumbummen99 in https://github.com/bumbummen99/laravel-sitemap-filament-media-library/pull/11
+
+#### Other Changes
+
+* Modify changelog workflow to use pull requests by @bumbummen99 in https://github.com/bumbummen99/laravel-sitemap-filament-media-library/pull/8
+
+**Full Changelog**: https://github.com/bumbummen99/laravel-sitemap-filament-media-library/compare/v0.1.0...v0.2.0
 
 ## [v0.1.0](https://github.com/bumbummen99/laravel-sitemap-filament-media-library/compare/initial-commit...v0.1.0) - 2026-12-14
 
