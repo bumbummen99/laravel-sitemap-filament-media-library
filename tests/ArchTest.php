@@ -13,3 +13,11 @@ arch('it will not use dd(), ddd(), env(), or exit()')
 arch('the package source declares strict types')
     ->expect('SkyRaptor\LaravelSitemapFilamentMediaLibrary')
     ->toUseStrictTypes();
+
+arch('the package uses only public core APIs')
+    ->expect('SkyRaptor\LaravelSitemapFilamentMediaLibrary')
+    ->not->toUse([
+        'SkyRaptor\LaravelSitemap\Services',
+        'SkyRaptor\LaravelSitemap\Support',
+        'SkyRaptor\LaravelSitemapSpatieMedialibrary\Support',
+    ]);

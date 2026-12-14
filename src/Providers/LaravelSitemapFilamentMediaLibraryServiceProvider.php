@@ -8,10 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 use RalphJSmit\Filament\MediaLibrary\Models\MediaLibraryItem;
-use SkyRaptor\LaravelSitemap\Contracts\MediaUsageIndex;
+use SkyRaptor\LaravelSitemap\Contracts\RelatedModelUsageIndex;
 use SkyRaptor\LaravelSitemapFilamentMediaLibrary\Console\Commands\IndexMediaLibraryItemsCommand;
 use SkyRaptor\LaravelSitemapFilamentMediaLibrary\Contracts\ShowsMediaLibraryItems;
 use SkyRaptor\LaravelSitemapFilamentMediaLibrary\MediaLibraryItemUsages;
+use SkyRaptor\LaravelSitemapSpatieMedialibrary\LaravelSitemapSpatieMedialibrary;
 
 class LaravelSitemapFilamentMediaLibraryServiceProvider extends ServiceProvider
 {
@@ -19,7 +20,7 @@ class LaravelSitemapFilamentMediaLibraryServiceProvider extends ServiceProvider
     {
         // One instance remembers each record's items from updating until updated.
         $this->app->singleton(MediaLibraryItemUsages::class);
-        $this->app->tag([MediaLibraryItemUsages::class], MediaUsageIndex::class);
+        $this->app->tag([MediaLibraryItemUsages::class], RelatedModelUsageIndex::class);
     }
 
     public function boot(): void
@@ -39,10 +40,8 @@ class LaravelSitemapFilamentMediaLibraryServiceProvider extends ServiceProvider
 
     private function libraryItemsAreMediaOwners(): bool
     {
-        $owners = config('laravel-sitemap.media_owner');
-
-        foreach (is_array($owners) ? $owners : [$owners] as $owner) {
-            if (is_string($owner) && is_a($owner, MediaLibraryItem::class, true)) {
+        foreach ($this->app->make(LaravelSitemapSpatieMedialibrary::class)->owners() as $owner) {
+            if (is_a($owner, MediaLibraryItem::class, true)) {
                 return true;
             }
         }

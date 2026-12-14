@@ -21,7 +21,7 @@ class ServiceProviderTest extends TestCase
     {
         parent::defineEnvironment($app);
 
-        $app['config']->set('laravel-sitemap.media_owner', null);
+        $app['config']->set('laravel-sitemap-spatie-medialibrary.media_owner', null);
     }
 
     public function test_records_are_not_indexed_while_media_library_items_are_not_media_owners(): void

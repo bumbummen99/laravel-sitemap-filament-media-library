@@ -19,6 +19,7 @@ use RalphJSmit\Filament\MediaLibrary\Models\MediaLibraryItem;
 use SkyRaptor\LaravelSitemap\Providers\LaravelSitemapServiceProvider;
 use SkyRaptor\LaravelSitemapFilamentMediaLibrary\Providers\LaravelSitemapFilamentMediaLibraryServiceProvider;
 use SkyRaptor\LaravelSitemapFilamentMediaLibrary\Tests\Fixtures\ArticlesEntry;
+use SkyRaptor\LaravelSitemapSpatieMedialibrary\LaravelSitemapSpatieMedialibraryServiceProvider;
 use Spatie\MediaLibrary\MediaLibraryServiceProvider;
 use Spatie\Sitemap\SitemapServiceProvider;
 
@@ -39,6 +40,7 @@ abstract class TestCase extends Orchestra
             MediaLibraryServiceProvider::class,
             SitemapServiceProvider::class,
             LaravelSitemapServiceProvider::class,
+            LaravelSitemapSpatieMedialibraryServiceProvider::class,
             LaravelSitemapFilamentMediaLibraryServiceProvider::class,
         ];
     }
@@ -57,7 +59,7 @@ abstract class TestCase extends Orchestra
         $app['config']->set('laravel-sitemap.entries', [ArticlesEntry::class]);
         $app['config']->set('laravel-sitemap.generation', 'queue');
         $app['config']->set('laravel-sitemap.local_copy_path', $this->storagePath.'/local');
-        $app['config']->set('laravel-sitemap.media_owner', MediaLibraryItem::class);
+        $app['config']->set('laravel-sitemap-spatie-medialibrary.media_owner', MediaLibraryItem::class);
 
         // The MediaLibraryItem model reads its driver from the plugin of the current panel.
         $app->resolving(PanelRegistry::class, function (PanelRegistry $panels): void {

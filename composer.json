@@ -23,7 +23,8 @@
         "php": "^8.3",
         "laravel/framework": "^12.0||^13.0",
         "ralphjsmit/laravel-filament-media-library": "^4.1",
-        "skyraptor/laravel-sitemap": "^0.1.0"
+        "skyraptor/laravel-sitemap": "dev-feat/spatie-settings-companion",
+        "skyraptor/laravel-sitemap-spatie-medialibrary": "dev-master"
     },
     "require-dev": {
         "larastan/larastan": "^3.9",
@@ -33,8 +34,7 @@
         "pestphp/pest": "^4.6||^5.0",
         "pestphp/pest-plugin-laravel": "^4.1||^5.0",
         "pestphp/pest-plugin-type-coverage": "^4.0||^5.0",
-        "phpstan/extension-installer": "^1.4",
-        "spatie/laravel-medialibrary": "^11.21"
+        "phpstan/extension-installer": "^1.4"
     },
     "autoload": {
         "psr-4": {
@@ -99,7 +99,14 @@
         {
             "name": "laravel-sitemap",
             "type": "vcs",
-            "url": "https://github.com/bumbummen99/laravel-sitemap.git"
+            "url": "https://github.com/bumbummen99/laravel-sitemap",
+            "no-api": true
+        },
+        {
+            "name": "laravel-sitemap-spatie-medialibrary",
+            "type": "vcs",
+            "url": "https://github.com/bumbummen99/laravel-sitemap-spatie-medialibrary",
+            "no-api": true
         }
     ],
     "config": {

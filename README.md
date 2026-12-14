@@ -14,12 +14,26 @@
 
 ## Installation
 
-Filament Media Library Pro is a commercial package. With a license, configure your credentials for `satis.ralphjsmit.com` as described in the plugin's installation guide. Install the companion alongside Laravel Sitemap:
+Filament Media Library Pro is a commercial package. With a license, configure your credentials for `satis.ralphjsmit.com` as described in the plugin's installation guide. Install the companion; it requires Laravel Sitemap and its [Spatie Media Library companion](https://github.com/bumbummen99/laravel-sitemap-spatie-medialibrary):
 
 ```bash
 composer config repositories.ralphjsmit composer https://satis.ralphjsmit.com
-composer require skyraptor/laravel-sitemap skyraptor/laravel-sitemap-filament-media-library
+composer require skyraptor/laravel-sitemap-filament-media-library
 ```
+
+<details>
+<summary>Installing the development branch</summary>
+
+```bash
+composer config repositories.ralphjsmit composer https://satis.ralphjsmit.com
+composer config repositories.laravel-sitemap-spatie-medialibrary vcs https://github.com/bumbummen99/laravel-sitemap-spatie-medialibrary
+composer config repositories.laravel-sitemap-filament-media-library vcs https://github.com/bumbummen99/laravel-sitemap-filament-media-library
+composer require skyraptor/laravel-sitemap-filament-media-library:dev-feat/related-data-apis \
+    skyraptor/laravel-sitemap-spatie-medialibrary:dev-master \
+    skyraptor/laravel-sitemap:dev-feat/spatie-settings-companion
+```
+
+</details>
 
 Set up [Laravel Sitemap](https://github.com/bumbummen99/laravel-sitemap#installation) as described in its documentation. This package adds one table, `sitemap_media_library_item_usages`, and always loads its migration from `vendor/` when you run `php artisan migrate`; the migration cannot be published.
 
@@ -27,10 +41,10 @@ Set up [Laravel Sitemap](https://github.com/bumbummen99/laravel-sitemap#installa
 
 ### Filament Media Library
 
-Media tracking requires `spatie/laravel-medialibrary`. With Filament Media Library's default `MediaLibraryItemDriver`, every file is a `MediaLibraryItem` that owns its Spatie media. Set it as Laravel Sitemap's media owner and implement `ShowsMediaLibraryItems` on the records showing items: a `MediaPicker` with a `BelongsTo` relationship stores the item key in a column, and `RichContentMedia::itemKeys()` reads the items embedded in `RichEditor` content (HTML or JSON) with the library's file plugin:
+With Filament Media Library's default `MediaLibraryItemDriver`, every file is a `MediaLibraryItem` that owns its Spatie media. Set it as a media owner of the Spatie Media Library companion and implement `ShowsMediaLibraryItems` on the records showing items: a `MediaPicker` with a `BelongsTo` relationship stores the item key in a column, and `RichContentMedia::itemKeys()` reads the items embedded in `RichEditor` content (HTML or JSON) with the library's file plugin:
 
 ```php
-// config/laravel-sitemap.php
+// config/laravel-sitemap-spatie-medialibrary.php
 'media_owner' => \RalphJSmit\Filament\MediaLibrary\Models\MediaLibraryItem::class,
 ```
 
