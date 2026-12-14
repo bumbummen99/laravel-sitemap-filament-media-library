@@ -20,7 +20,7 @@ Use this skill when a Laravel application uses `skyraptor/laravel-sitemap` with 
 ### 1. Inspect the Laravel app context
 
 - confirm `skyraptor/laravel-sitemap` `^0.2.0` is installed and its entries track the affected models
-- install `skyraptor/laravel-sitemap-filament-media-library` following the README; it requires `skyraptor/laravel-sitemap-spatie-medialibrary`
+- install `skyraptor/laravel-sitemap-filament-media-library` following the README; it requires `skyraptor/laravel-sitemap-spatie-medialibrary` `^0.1.0`
 - confirm Filament Media Library uses its default `MediaLibraryItemDriver`
 - find models showing media library items through `MediaPicker` columns or `RichEditor` content
 
